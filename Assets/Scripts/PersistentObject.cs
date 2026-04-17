@@ -9,9 +9,24 @@ public class PersistentObject : MonoBehaviour
     private string instancePrivateDebugText = "instance private";
     public string instancePublicDebugText = "instance public";
 
+    private static PersistentObject StaticInstance = null;
+
+    public static PersistentObject GetStatic()
+    {
+        return StaticInstance;
+    }
+
     void Awake()
     {
+        if(StaticInstance != null)
+        {
+           Destroy(this.gameObject);
+            return;
+        }
+
         DontDestroyOnLoad(gameObject);
+
+        StaticInstance = this;
     }
 
     void Start()
